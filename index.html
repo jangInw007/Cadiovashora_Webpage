@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardiovasHora - AI Platform for 10-Year Cardiovascular Death Risk Prediction</title>
+    <meta name="description" content="แพลตฟอร์มปัญญาประดิษฐ์พยากรณ์ความเสี่ยงการเสียชีวิตจากโรคหัวใจและหลอดเลือดภายใน 10 ปี ด้วยสาร Trimethylamine-N oxide (TMAO) ในเลือด (คาดิโอวาส โหรา)">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="scroll-progress" aria-hidden="true"></div>
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i> CardiovasHora
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#highlights">Highlights</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="project-paper.pdf" class="btn-nav" target="_blank">Project Paper</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="header-overlay">
+            <div class="header-content">
+                <span class="tag">Statistics, Faculty of Science | Khon Kaen University</span>
+
+                <h1>
+                    <span class="title-line"><span class="nw">แพลตฟอร์มปัญญาประดิษฐ์</span><wbr><span class="nw">พยากรณ์ความเสี่ยงการเสียชีวิต</span><wbr><span class="nw">จากโรคหัวใจและหลอดเลือด</span><wbr><span class="nw">ภายใน 10 ปี</span></span>
+                    <span class="title-line"><span class="nw">ด้วยสาร Trimethylamine-N oxide (TMAO)</span><wbr><span class="nw">&nbsp;ในเลือด</span><wbr><span class="nw">&nbsp;(คาดิโอวาส โหรา)</span></span>
+                </h1>
+
+                <div class="divider"></div>
+
+                <p class="en-title">
+                    An Artificial Intelligence Platform for Predicting the Risk of Death within 10 Years from Cardiovascular Diseases (CardiovasHora)
+                </p>
+
+                <div class="cta-group">
+                    <a href="#introduction" class="btn btn-outline">อ่านบทนำ</a>
+                    <a href="project-paper.pdf" class="btn btn-primary" target="_blank">
+                        <i class="far fa-file-pdf"></i> Project Paper
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="stats" class="stats-band">
+        <div class="stats-grid">
+            <div class="stat">
+                <span class="stat-num">20.5 <small>ล้านคน</small></span>
+                <span class="stat-label">ผู้เสียชีวิตจาก CVD ทั่วโลกต่อปี<br><em>(World Heart Federation, 2023)</em></span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">2.6 <small>แสนคน</small></span>
+                <span class="stat-label">ผู้ป่วย CVD สะสมในประเทศไทย<br><em>(Health Data Center, HDC)</em></span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">1 <small>ใน</small> 5</span>
+                <span class="stat-label">เป็นการเสียชีวิตก่อนวัยอันควร<br>ที่ป้องกันได้</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="introduction" class="container">
+        <div class="section-header">
+            <h2>บทนำ</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="abstract-box">
+            <p>
+                โรคหัวใจและหลอดเลือด (Cardiovascular Disease; CVD) ยังคงเป็นสาเหตุการเสียชีวิตอันดับหนึ่งของโลก มีผู้เสียชีวิตปีละ 20.5 ล้านคน และ 1 ใน 5 เป็นการเสียชีวิตก่อนวัยอันควรที่ป้องกันได้ สำหรับประเทศไทยมีผู้ป่วยสะสมกว่า 2.6 แสนคนและเพิ่มขึ้นทุกปี ปัจจัยเสี่ยงหลัก ได้แก่ ความดันโลหิตสูง เบาหวาน ไขมันในเลือดสูง ภาวะอ้วน และการสูบบุหรี่
+            </p>
+            <p>
+                สมาพันธ์หัวใจโลกระบุว่าร้อยละ 80 ของโรคหัวใจและหลอดเลือดป้องกันได้ด้วยการปรับพฤติกรรมสุขภาพ จึงต้องประเมินความเสี่ยงล่วงหน้า ปัจจุบันไทยใช้ Thai CV Risk Score ซึ่งพัฒนาจากการศึกษา EGAT Study ประเมินความเสี่ยง 10 ปีจากตัวแปรพื้นฐาน เช่น อายุ เพศ การสูบบุหรี่ เบาหวาน และความดันโลหิต แต่ยังไม่รวมตัวบ่งชี้ชีวภาพใหม่ ทำให้จำแนกผู้ป่วยกลุ่มเสี่ยงปานกลาง (ร้อยละ 10–20) ได้ยาก และยังไม่มีระบบช่วยแพทย์สืบค้นงานวิจัย
+            </p>
+            <h3 class="box-title"><i class="fas fa-dna"></i> TMAO กับโรคหัวใจและหลอดเลือด</h3>
+            <p>
+                TMAO เป็นตัวบ่งชี้ชีวภาพชนิดใหม่ที่มีงานวิจัยยืนยันว่าสัมพันธ์กับโรคหัวใจและหลอดเลือด เกิดจากจุลินทรีย์ในลำไส้ย่อยสลายโคลีนและแอล-คาร์นิทีนจากเนื้อแดง ไข่ นม เนย แล้วตับเปลี่ยนเป็น TMAO ซึ่งเพิ่มการสะสมคอเลสเตอรอลในผนังหลอดเลือด นำไปสู่หลอดเลือดหัวใจตีบ หัวใจวาย และอัมพาต
+            </p>
+            <div class="tmao-flow">
+                <div><i class="fas fa-drumstick-bite"></i><span>โคลีนและแอล-คาร์นิทีน<br>จากเนื้อแดง ไข่ นม เนย</span></div>
+                <i class="fas fa-arrow-right flow-arrow"></i>
+                <div><i class="fas fa-bacteria"></i><span>จุลินทรีย์ในลำไส้ย่อยเป็น TMA<br>แล้วตับเปลี่ยนเป็น TMAO</span></div>
+                <i class="fas fa-arrow-right flow-arrow"></i>
+                <div><i class="fas fa-heart-broken"></i><span>TMAO สะสมคอเลสเตอรอลในหลอดเลือด<br>เสี่ยงหัวใจวาย อัมพาต และเสียชีวิต</span></div>
+            </div>
+            <h3 class="box-title"><i class="fas fa-bullseye"></i> วัตถุประสงค์</h3>
+            <ol class="objectives">
+                <li>พัฒนาโมเดลพยากรณ์ความเสี่ยงการเสียชีวิตจากโรคหัวใจและหลอดเลือดภายใน 10 ปี โดยใช้ TMAO ร่วมกับปัจจัยเสี่ยงทางคลินิก</li>
+                <li>พัฒนาเว็บแอปพลิเคชันที่ประมวลผลข้อมูลผู้ป่วยแบบเรียลไทม์ และแสดงผลความเสี่ยงเชิงปริมาณ</li>
+                <li>พัฒนา AI Chatbot ที่เชื่อมโยงกับผลความเสี่ยง เพื่อให้คำแนะนำด้านโภชนาการ การออกกำลังกาย และพฤติกรรมสุขภาพเฉพาะบุคคล</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="highlights" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>จุดเด่นของผลงาน</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="variable-grid">
+                <div class="var-card">
+                    <div class="icon-box red"><i class="fas fa-vial"></i></div>
+                    <h3>ตัวบ่งชี้ชีวภาพใหม่</h3>
+                    <h4>Novel Biomarker</h4>
+                    <p>ใช้ค่า TMAO ในเลือดร่วมกับปัจจัยเสี่ยงทางคลินิก ซึ่งเครื่องมือเดิมไม่มี</p>
+                </div>
+                <div class="var-card">
+                    <div class="icon-box orange"><i class="fas fa-user-md"></i></div>
+                    <h3>มุ่งกลุ่มเสี่ยงปานกลาง</h3>
+                    <h4>Intermediate-Risk Focus</h4>
+                    <p>แยกระดับความเสี่ยงผู้ป่วยที่มี Thai CV Risk Score ร้อยละ 10–20 ได้ชัดขึ้น</p>
+                </div>
+                <div class="var-card">
+                    <div class="icon-box blue"><i class="fas fa-database"></i></div>
+                    <h3>ข้อมูลคนไทยระยะยาว</h3>
+                    <h4>EGAT Study Cohort</h4>
+                    <p>พัฒนาจาก EGAT Study ตรวจสุขภาพปี 2550–2552 ติดตามผลถึงปี 2562 รวม 713 ราย</p>
+                </div>
+                <div class="var-card">
+                    <div class="icon-box green"><i class="fas fa-robot"></i></div>
+                    <h3>AI ตอบพร้อมหลักฐาน</h3>
+                    <h4>RAG Research Assistant</h4>
+                    <p>ค้นงานวิจัยจาก PubMed Central มาตอบ พร้อมแหล่งอ้างอิงที่ตรวจสอบได้</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="container">
+        <div class="section-header">
+            <h2>จากข้อมูลผู้ป่วยสู่ผลการประเมิน</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="pipeline">
+            <div class="pipe-step">
+                <h3>ข้อมูลนำเข้า 8 ค่า</h3>
+                <div class="chips">
+                    <span>อายุ</span><span>เพศ</span><span>การสูบบุหรี่</span><span>โรคเบาหวาน</span>
+                    <span>ความดันโลหิตตัวบน</span><span>รอบเอว</span><span>ส่วนสูง</span><span class="chip-hl">TMAO ในเลือด</span>
+                </div>
+            </div>
+            <i class="fas fa-arrow-right flow-arrow"></i>
+            <div class="pipe-step">
+                <h3>โมเดล Machine Learning</h3>
+                <i class="fas fa-brain pipe-icon"></i>
+            </div>
+            <i class="fas fa-arrow-right flow-arrow"></i>
+            <div class="pipe-step">
+                <h3>ผลการประเมิน</h3>
+                <p>ร้อยละความเสี่ยงการเสียชีวิตภายใน 10 ปี พร้อมระดับความเสี่ยง (ต่ำ/กลาง/สูง)</p>
+            </div>
+        </div>
+        <div class="chatbot-row">
+            <span class="chatbot-label"><i class="fas fa-comments"></i> คำแนะนำจาก AI Chatbot</span>
+            <div class="chips">
+                <span>งานวิจัยที่เกี่ยวข้อง</span><span>โภชนาการ</span><span>การออกกำลังกาย</span><span>พฤติกรรมสุขภาพ</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Project Workflow</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="workflow-stack">
+                <div class="workflow-container">
+                    <img src="assets/workflow-ml.jpg" alt="Workflow Machine Learning" width="2000" height="1414" loading="lazy">
+                    <p class="caption">ภาพที่ 1: การพัฒนาโมเดล (เก็บข้อมูล ทำความสะอาดข้อมูล ฝึกสอนโมเดล ประเมินผล และเลือกโมเดลที่ดีที่สุด) และการใช้งานจริงเมื่อแพทย์กรอกข้อมูล</p>
+                </div>
+                <div class="workflow-container">
+                    <img src="assets/workflow-chatbot.jpg" alt="Workflow Chatbot" width="2000" height="1414" loading="lazy">
+                    <p class="caption">ภาพที่ 2: การทำงานของ AI Chatbot แบบ Retrieval-Augmented Generation (RAG): รับคำถาม คำนวณความเสี่ยง ค้นในฐานงานวิจัยก่อน ค้นออนไลน์เมื่อไม่พบ ดึงบริบท ให้ LLM ตอบ ส่งคำตอบ และบันทึกความจำ</p>
+                </div>
+            </div>
+
+            <div class="section-header sub-header">
+                <h3>เทคโนโลยีที่ใช้</h3>
+            </div>
+            <div class="tech-grid">
+                <!-- โลโก้จริงจาก CDN: devicon (หลายสี) และ LobeHub icons (Gemini แบบไล่สี) -->
+                <div class="tech-box"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python logo" loading="lazy"><span>Python</span></div>
+                <div class="tech-box"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/scikitlearn/scikitlearn-original.svg" alt="scikit-learn logo" loading="lazy"><span>scikit-learn</span></div>
+                <div class="tech-box"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo" loading="lazy"><span>PostgreSQL</span></div>
+                <div class="tech-box"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/supabase/supabase-original.svg" alt="Supabase logo" loading="lazy"><span>Supabase</span></div>
+                <div class="tech-box"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/google/google-original.svg" alt="Google logo" loading="lazy"><span>Google OAuth 2.0</span></div>
+                <div class="tech-box"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/n8n/n8n-original.svg" alt="n8n logo" loading="lazy"><span>n8n</span></div>
+                <div class="tech-box"><img class="tech-logo" src="https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="Gemini logo" loading="lazy"><span>Gemini</span></div>
+                <div class="tech-box">
+                    <div class="tech-logos">
+                        <img class="tech-logo sm" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" alt="HTML5 logo" loading="lazy">
+                        <img class="tech-logo sm" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" alt="CSS3 logo" loading="lazy">
+                        <img class="tech-logo sm" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="JavaScript logo" loading="lazy">
+                    </div>
+                    <span>HTML · CSS · JavaScript</span>
+                </div>
+            </div>
+
+            <div class="section-header sub-header">
+                <h3>การทดสอบต้นแบบ</h3>
+            </div>
+            <div class="test-grid">
+                <div class="test-card">
+                    <h4><i class="fas fa-chart-line"></i> โมเดลพยากรณ์ความเสี่ยง</h4>
+                    <p>แบ่งข้อมูล EGAT Study 713 ราย เป็นชุดฝึกสอนร้อยละ 90 และชุดทดสอบร้อยละ 10 ประเมินด้วย Accuracy, Specificity และ ROC-AUC, G-Mean ร่วมกับ Cross-validation</p>
+                </div>
+                <div class="test-card">
+                    <h4><i class="fas fa-robot"></i> AI Chatbot</h4>
+                    <p>ประเมินคุณภาพโดยรวมของคำตอบ ความเหมาะสมของคำตอบกับข้อมูลเฉพาะเจาะจงของผู้ป่วย ความถูกต้องของการระบุแหล่งที่มา (Source Attribution) และเปรียบเทียบประสิทธิภาพระหว่างโมเดลภาษา</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources">
+        <div class="container">
+            <div class="section-header">
+                <h2>Project Resources</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="link-grid">
+
+                <a href="https://website-tmao-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon-box red"><i class="fas fa-laptop-medical"></i></div>
+                    <h3>CardiovasHora Web App</h3>
+                    <h4>Live Demo</h4>
+                    <p>ทดลองใช้งานแพลตฟอร์มประเมินความเสี่ยงการเสียชีวิตจากโรคหัวใจและหลอดเลือด พร้อม AI Chatbot</p>
+                    <span class="link-go">เปิดเว็บแอป <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://github.com/znumunz/website_tmao" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon-box blue"><i class="fab fa-github"></i></div>
+                    <h3>Web App Source Code</h3>
+                    <h4>GitHub</h4>
+                    <p>ซอร์สโค้ดของเว็บแอปพลิเคชัน CardiovasHora</p>
+                    <span class="link-go">ดูบน GitHub <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://github.com/znumunz/CardiovasHora" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon-box green"><i class="fas fa-brain"></i></div>
+                    <h3>Model Training</h3>
+                    <h4>GitHub · Machine Learning</h4>
+                    <p>โค้ดการพัฒนาและฝึกสอนโมเดล Machine Learning สำหรับพยากรณ์ความเสี่ยง</p>
+                    <span class="link-go">ดูบน GitHub <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="awards" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>รางวัลและการนำเสนอผลงาน</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="awards-list">
+
+                <article class="award-feature">
+                    <div class="slider" aria-roledescription="carousel" aria-label="รูปภาพ NSC 2026">
+                        <div class="slides">
+                            <figure class="slide cert">
+                                <canvas class="pdf-cert" data-pdf="assets/cert-nsc-chitlada.pdf" aria-label="เกียรติบัตร NSC 2026 นางสาวจิตรลดา นิมินรัมย์"></canvas>
+                                <a class="pdf-fallback" href="assets/cert-nsc-chitlada.pdf" target="_blank"><i class="far fa-file-pdf"></i> เปิดเกียรติบัตร (PDF)</a>
+                                <figcaption>เกียรติบัตร NSC 2026: นางสาวจิตรลดา นิมินรัมย์</figcaption>
+                            </figure>
+                            <figure class="slide">
+                                <img src="assets/award-nsc.jpg" alt="ทีมผู้พัฒนาและอาจารย์ที่ NSC 2026" loading="lazy">
+                                <figcaption>NSC 2026: การแข่งขันพัฒนาโปรแกรมคอมพิวเตอร์แห่งประเทศไทย ครั้งที่ 28</figcaption>
+                            </figure>
+                            <figure class="slide cert">
+                                <canvas class="pdf-cert" data-pdf="assets/info-nsc.pdf" aria-label="Infographic โครงการ NSC 2026"></canvas>
+                                <a class="pdf-fallback" href="assets/info-nsc.pdf" target="_blank"><i class="far fa-file-pdf"></i> เปิด Infographic (PDF)</a>
+                                <figcaption>Infographic โครงการ NSC 2026</figcaption>
+                            </figure>
+                        </div>
+                        <button class="slide-btn prev" aria-label="รูปก่อนหน้า"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slide-btn next" aria-label="รูปถัดไป"><i class="fas fa-chevron-right"></i></button>
+                        <div class="dots"></div>
+                    </div>
+                    <div class="award-body">
+                        <span class="award-badge"><i class="fas fa-trophy"></i> รางวัลชมเชย ระดับประเทศ</span>
+                        <h3>NSC 2026 การแข่งขันพัฒนาโปรแกรมคอมพิวเตอร์แห่งประเทศไทย ครั้งที่ 28</h3>
+                        <p>รางวัลชมเชย ระดับประเทศ ประเภทโปรแกรมเพื่อสุขภาพ คนพิการ และผู้สูงอายุ ระดับนิสิตนักศึกษา</p>
+                        <ul class="award-points">
+                            <li><i class="fas fa-check-circle"></i> 24 สิงหาคม 2569</li>
+                            <li><i class="fas fa-check-circle"></i> รหัสโครงการ 28P13I00031</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="award-feature reverse">
+                    <div class="slider" aria-roledescription="carousel" aria-label="รูปภาพ KU MedAI Innovation Challenge 2026">
+                        <div class="slides">
+                            <figure class="slide cert">
+                                <img src="assets/cert-ku-chitlada.jpg" alt="เกียรติบัตร KU MedAI 2026 นางสาวจิตรลดา นิมินรัมย์" loading="lazy">
+                                <figcaption>เกียรติบัตร: นางสาวจิตรลดา นิมินรัมย์</figcaption>
+                            </figure>
+                            <figure class="slide cert">
+                                <img src="assets/cert-ku-rungseang.jpg" alt="เกียรติบัตร KU MedAI 2026 นายรุ่งแสง กองสุข" loading="lazy">
+                                <figcaption>เกียรติบัตร: นายรุ่งแสง กองสุข</figcaption>
+                            </figure>
+                            <figure class="slide">
+                                <img src="assets/award-ku.jpg" alt="ทีมที่เข้าร่วมนำเสนอผลงาน KU MedAI Innovation Challenge 2026" loading="lazy">
+                                <figcaption>ทีมที่ได้เข้าร่วมนำเสนอผลงาน KU MedAI Innovation Challenge 2026</figcaption>
+                            </figure>
+                        </div>
+                        <button class="slide-btn prev" aria-label="รูปก่อนหน้า"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slide-btn next" aria-label="รูปถัดไป"><i class="fas fa-chevron-right"></i></button>
+                        <div class="dots"></div>
+                    </div>
+                    <div class="award-body">
+                        <span class="award-badge"><i class="fas fa-medal"></i> รางวัลเข้าร่วมนำเสนอผลงาน</span>
+                        <h3>KU MedAI Innovation Challenge 2026</h3>
+                        <p>“Beyond Boundaries: Advancing Medicine and Public Health through AI Innovation”</p>
+                        <ul class="award-points">
+                            <li><i class="fas fa-check-circle"></i> 1 ใน 10 ทีมที่ได้เข้าร่วมนำเสนอผลงาน</li>
+                            <li><i class="fas fa-check-circle"></i> ณ คณะวิทยาศาสตร์ มหาวิทยาลัยเกษตรศาสตร์</li>
+                            <li><i class="fas fa-check-circle"></i> 7 มีนาคม 2569</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="video">
+        <div class="container">
+            <div class="section-header">
+                <h2>คลิปนำเสนอโครงงาน</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="video-box">
+                <!-- โค้ด embed จาก YouTube (Share > Embed) ขนาดจริงกำหนดใน style.css ให้เต็มกล่อง 16:9 -->
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/o0US_9zywlE" title="คลิปนำเสนอโครงงาน CardiovasHora" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Project Team</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="team-grid">
+
+                <a href="https://github.com/jangInw007" target="_blank" rel="noopener noreferrer" class="member-card">
+                    <div class="avatar photo"><img src="assets/member1.jpg" alt="นางสาวจิตรลดา นิมินรัมย์" loading="lazy" style="width:360px; left:-64px; top:0;"></div>
+                    <h3>นางสาวจิตรลดา นิมินรัมย์</h3>
+                    <p class="en-name">Miss Chitlada Niminram</p>
+                    <p class="role">Developer / Researcher</p>
+                    <p class="id-code">ID: 663020278-5</p>
+                    <p class="profile-link"><i class="fab fa-github"></i> View GitHub</p>
+                </a>
+
+                <a href="https://github.com/znumunz" target="_blank" rel="noopener noreferrer" class="member-card">
+                    <div class="avatar photo"><img src="assets/member2.jpg" alt="นายรุ่งแสง กองสุข" loading="lazy" style="width:360px; left:-78px; top:0;"></div>
+                    <h3>นายรุ่งแสง กองสุข</h3>
+                    <p class="en-name">Mr. Rungseang Kongsuk</p>
+                    <p class="role">Developer / Researcher</p>
+                    <p class="id-code">ID: 663020292-1</p>
+                    <p class="profile-link"><i class="fab fa-github"></i> View GitHub</p>
+                </a>
+
+                <a href="https://vi-lab-th.github.io/" target="_blank" rel="noopener noreferrer" class="member-card advisor">
+                    <div class="avatar photo"><img src="assets/advisor.jpg" alt="รศ. ดร.ธนพงศ์ อินทระ" loading="lazy" style="width:280px; left:-53px; top:-41px;"></div>
+                    <h3>รศ. ดร.ธนพงศ์ อินทระ</h3>
+                    <p class="en-name">Assoc. Prof. Dr. Thanapong Intharah</p>
+                    <p class="role">อาจารย์ที่ปรึกษาหลัก</p>
+                    <p class="uni">สาขาวิชาสถิติ คณะวิทยาศาสตร์</p>
+                    <p class="profile-link"><i class="fas fa-external-link-alt"></i> Visual Intelligence Lab</p>
+                </a>
+
+                <div class="member-card advisor">
+                    <div class="avatar photo"><img src="assets/doctor.jpg" alt="รศ. นพ.วิชัย เส้นทอง" loading="lazy" style="width:200px; left:0; top:0;"></div>
+                    <h3>รศ. นพ.วิชัย เส้นทอง</h3>
+                    <p class="en-name">Assoc. Prof. Vichai Senthong, MD</p>
+                    <p class="role">อาจารย์ที่ปรึกษาร่วม</p>
+                    <p class="uni">คณะแพทยศาสตร์</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CardiovasHora. All Rights Reserved.</p>
+        <p>สาขาวิชาสถิติ คณะวิทยาศาสตร์ มหาวิทยาลัยขอนแก่น</p>
+        <p class="fork-note"><i class="fab fa-github"></i> Forked from <a href="https://github.com/Kanvara001/Geo_Analysis" target="_blank" rel="noopener">Kanvara001/Geo_Analysis</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

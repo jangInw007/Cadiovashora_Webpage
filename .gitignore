@@ -1,0 +1,9 @@
+# Large local-only video (>100 MB, GitHub limit)
+assets/video.mp4
+
+# Windows / OS junk
+*:Zone.Identifier
+*Zone.Identifier*
+Thumbs.db
+desktop.ini
+.DS_Store
