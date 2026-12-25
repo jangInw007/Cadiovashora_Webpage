@@ -1,0 +1,15 @@
+/* แอนิเมชันหน้าหลัก (ใช้คู่กับ anim.js) */
+.pre { opacity: 0; }
+@media print { .pre { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    body { overflow-x: clip; }
+    .logo i { display: inline-block; animation: beat 1.6s ease-in-out infinite; }
+    @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 10%, 30% { transform: scale(1.18); } 20% { transform: scale(1); } }
+
+    .cta-group .btn { transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s, color 0.3s; }
+    .cta-group .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -8px rgba(0,0,0,0.45); }
+
+    .var-card .icon-box, .link-card .icon-box { transition: transform 0.3s cubic-bezier(.3,1.8,.5,1); }
+    .var-card:hover .icon-box, .link-card:hover .icon-box { transform: rotate(-8deg) scale(1.12); }
+}
