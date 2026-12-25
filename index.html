@@ -182,26 +182,29 @@
                 <div class="divider"></div>
             </div>
 
-            <div class="workflow-stack">
-                <div class="workflow-container">
-                    <canvas class="pdf-cert" data-pdf="assets/Workflow-CardiovasHora 4.pdf" data-page="1" aria-label="Workflow ระบบ CardiovasHora"></canvas>
-                    <a class="pdf-fallback" href="assets/Workflow-CardiovasHora 4.pdf" target="_blank"><i class="far fa-file-pdf"></i> เปิด Workflow (PDF)</a>
-                    <p class="caption">ภาพที่ 1: ภาพรวม Workflow ระบบ CardiovasHora: เว็บแอปเป็นตัวกลาง เรียกโมเดลมาคำนวณความเสี่ยง เรียกแชทบอทมาตอบคำถาม แล้วแสดงผลให้แพทย์</p>
-                </div>
-                <div class="workflow-container">
-                    <canvas class="pdf-cert" data-pdf="assets/Workflow-CardiovasHora 4.pdf" data-page="2" aria-label="Workflow โมเดล Machine Learning"></canvas>
-                    <a class="pdf-fallback" href="assets/Workflow-CardiovasHora 4.pdf" target="_blank"><i class="far fa-file-pdf"></i> เปิด Workflow (PDF)</a>
-                    <p class="caption">ภาพที่ 2: โมเดล Machine Learning: เรียนรู้จากข้อมูลสุขภาพ 622 ราย เพื่อทำนายความเสี่ยงเสียชีวิตจากโรคหัวใจและหลอดเลือด (CVD) ภายใน 10 ปี</p>
-                </div>
-                <div class="workflow-container">
-                    <canvas class="pdf-cert" data-pdf="assets/Workflow-CardiovasHora 4.pdf" data-page="3" aria-label="Workflow แชทบอท (RAG)"></canvas>
-                    <a class="pdf-fallback" href="assets/Workflow-CardiovasHora 4.pdf" target="_blank"><i class="far fa-file-pdf"></i> เปิด Workflow (PDF)</a>
-                    <p class="caption">ภาพที่ 3: แชทบอท (RAG): ค้นงานวิจัยที่เกี่ยวข้องก่อน แล้วให้ AI สรุปคำตอบจากงานวิจัยนั้น จึงอ้างอิงแหล่งที่มาได้</p>
-                </div>
-                <div class="workflow-container">
-                    <canvas class="pdf-cert" data-pdf="assets/Workflow-CardiovasHora 4.pdf" data-page="4" aria-label="Workflow เว็บแอปพลิเคชัน"></canvas>
-                    <a class="pdf-fallback" href="assets/Workflow-CardiovasHora 4.pdf" target="_blank"><i class="far fa-file-pdf"></i> เปิด Workflow (PDF)</a>
-                    <p class="caption">ภาพที่ 4: เว็บแอปพลิเคชัน: หน้าจอที่แพทย์ใช้กรอกข้อมูลผู้ป่วย ดูผลความเสี่ยง และถามแชทบอทในที่เดียว</p>
+            <div class="workflow-container">
+                <div class="slider workflow-slider" aria-roledescription="carousel" aria-label="Workflow ระบบ CardiovasHora">
+                    <div class="slides">
+                        <figure class="slide">
+                            <img src="assets/Workflow-1-Overview.jpeg" alt="Workflow ระบบ CardiovasHora" width="3508" height="2483" loading="lazy">
+                            <figcaption>ภาพรวม Workflow ระบบ CardiovasHora</figcaption>
+                        </figure>
+                        <figure class="slide">
+                            <img src="assets/Workflow-2-ML.jpeg" alt="Workflow โมเดล Machine Learning" width="3508" height="2483" loading="lazy">
+                            <figcaption>1. โมเดล Machine Learning</figcaption>
+                        </figure>
+                        <figure class="slide">
+                            <img src="assets/Workflow-3-Chatbot.jpeg" alt="Workflow แชทบอท (RAG)" width="3508" height="2483" loading="lazy">
+                            <figcaption>2. แชทบอท (RAG)</figcaption>
+                        </figure>
+                        <figure class="slide">
+                            <img src="assets/Workflow-4-WebApp.jpeg" alt="Workflow เว็บแอปพลิเคชัน" width="3508" height="2483" loading="lazy">
+                            <figcaption>3. เว็บแอปพลิเคชัน</figcaption>
+                        </figure>
+                    </div>
+                    <button class="slide-btn prev" aria-label="รูปก่อนหน้า"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slide-btn next" aria-label="รูปถัดไป"><i class="fas fa-chevron-right"></i></button>
+                    <div class="dots"></div>
                 </div>
             </div>
 

@@ -188,7 +188,7 @@ section { padding: 5rem 10%; }
 .workflow-container {
     text-align: center;
     background: white;
-    padding: 20px;
+    overflow: hidden;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
@@ -491,7 +491,6 @@ a.member-card {
 .chatbot-label { font-weight: 700; color: var(--primary); }
 
 /* Workflow / tech / tests */
-.workflow-stack { display: flex; flex-direction: column; gap: 30px; }
 .sub-header { margin: 3.5rem 0 1.5rem; }
 .sub-header h3 { font-size: 1.4rem; color: var(--primary); }
 .tech-grid {
@@ -587,9 +586,9 @@ a.member-card {
 .pdf-fallback { display: none; color: var(--primary); font-weight: 600; }
 .slide.pdf-failed canvas { display: none; }
 .slide.pdf-failed .pdf-fallback { display: inline-block; }
-.workflow-container canvas { display: block; width: 100%; height: auto; border-radius: 4px; background: white; }
-.workflow-container.pdf-failed canvas { display: none; }
-.workflow-container.pdf-failed .pdf-fallback { display: inline-block; margin: 20px 0; }
+.workflow-slider .slide { height: auto; padding: 0 0 70px; }
+.workflow-slider .slide img { height: auto; object-fit: contain; border-radius: 0; }
+.workflow-slider .slide figcaption { font-weight: 600; font-size: 0.95rem; color: var(--primary); }
 .slide-btn {
     position: absolute;
     top: calc(50% - 20px);

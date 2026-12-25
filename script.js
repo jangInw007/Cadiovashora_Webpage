@@ -53,7 +53,7 @@ window.addEventListener('scroll', function() {
     update();
 })();
 
-// Image sliders (awards): วนต่อไปเรื่อย ๆ ไม่กรอกลับหน้าแรก
+// Image sliders (workflow, awards): วนต่อไปเรื่อย ๆ ไม่กรอกลับหน้าแรก
 // วิธีทำ: ก๊อปรูปสุดท้ายไปไว้หน้าสุด และก๊อปรูปแรกไปไว้ท้ายสุด
 //   [ก๊อปรูปสุดท้าย] รูป1 รูป2 ... รูปสุดท้าย [ก๊อปรูป1]
 // พอเลื่อนไปถึงรูปก๊อป ก็กระโดดไปรูปจริงที่หน้าตาเหมือนกันทันที (ไม่มี animation) ผู้ใช้จึงไม่เห็นรอยต่อ
@@ -119,9 +119,8 @@ document.querySelectorAll('.slider').forEach(function(slider) {
     update();
 });
 
-// Render PDFs (เกียรติบัตร, infographic, workflow) onto canvas with PDF.js
+// Render PDFs (เกียรติบัตร, infographic) onto canvas with PDF.js
 // ไฟล์เดียวกันโหลดครั้งเดียว แม้จะมีหลาย canvas (รวมรูปก๊อปของ slider)
-// เลือกหน้าที่จะแสดงด้วย data-page (ไม่ใส่ = หน้า 1)
 (function() {
     const canvases = document.querySelectorAll('canvas.pdf-cert');
     if (!canvases.length) return;
@@ -159,7 +158,7 @@ document.querySelectorAll('.slider').forEach(function(slider) {
         const url = canvas.dataset.pdf;
         if (!docs[url]) docs[url] = loadPdf(url);
         docs[url]
-            .then(function(pdf) { return pdf.getPage(parseInt(canvas.dataset.page, 10) || 1); })
+            .then(function(pdf) { return pdf.getPage(1); })
             .then(function(page) {
                 const viewport = page.getViewport({ scale: 2 });
                 canvas.width = viewport.width;
