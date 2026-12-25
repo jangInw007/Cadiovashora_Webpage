@@ -119,8 +119,9 @@ document.querySelectorAll('.slider').forEach(function(slider) {
     update();
 });
 
-// Render PDFs (เกียรติบัตร, infographic) onto canvas with PDF.js
+// Render PDFs (เกียรติบัตร, infographic, workflow) onto canvas with PDF.js
 // ไฟล์เดียวกันโหลดครั้งเดียว แม้จะมีหลาย canvas (รวมรูปก๊อปของ slider)
+// เลือกหน้าที่จะแสดงด้วย data-page (ไม่ใส่ = หน้า 1)
 (function() {
     const canvases = document.querySelectorAll('canvas.pdf-cert');
     if (!canvases.length) return;
@@ -158,7 +159,7 @@ document.querySelectorAll('.slider').forEach(function(slider) {
         const url = canvas.dataset.pdf;
         if (!docs[url]) docs[url] = loadPdf(url);
         docs[url]
-            .then(function(pdf) { return pdf.getPage(1); })
+            .then(function(pdf) { return pdf.getPage(parseInt(canvas.dataset.page, 10) || 1); })
             .then(function(page) {
                 const viewport = page.getViewport({ scale: 2 });
                 canvas.width = viewport.width;

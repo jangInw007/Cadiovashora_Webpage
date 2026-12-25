@@ -588,6 +588,9 @@ a.member-card {
 .pdf-fallback { display: none; color: var(--primary); font-weight: 600; }
 .slide.pdf-failed canvas { display: none; }
 .slide.pdf-failed .pdf-fallback { display: inline-block; }
+.workflow-container canvas { display: block; width: 100%; height: auto; border-radius: 4px; background: white; }
+.workflow-container.pdf-failed canvas { display: none; }
+.workflow-container.pdf-failed .pdf-fallback { display: inline-block; margin: 20px 0; }
 .slide-btn {
     position: absolute;
     top: calc(50% - 20px);
