@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการดำเนินงาน (Gantt &amp; Timeline) - CardiovasHora</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="timeline.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo"><i class="fas fa-heartbeat"></i> CardiovasHora</div>
+        <ul>
+            <li><a href="index.html" class="btn-nav"><i class="fas fa-arrow-left"></i> หน้าหลัก</a></li>
+        </ul>
+    </nav>
+
+    <main class="plan">
+        <div class="section-header">
+            <h2>แผนการดำเนินงาน</h2>
+            <div class="divider"></div>
+            <p>ธันวาคม 2568 – มีนาคม 2570 · <span id="updated"></span></p>
+        </div>
+
+        <div class="overview">
+            <div class="hero-card">
+                <div class="ring" id="ring"></div>
+                <div class="hero-text">
+                    <span class="eyebrow">ความคืบหน้าทั้งโครงการ</span>
+                    <strong id="summary"></strong>
+                    <small id="timeText"></small>
+                    <div id="timeBar"></div>
+                </div>
+            </div>
+            <div class="counts" id="counts"></div>
+        </div>
+
+        <h3 class="title"><i class="fas fa-users"></i> ความคืบหน้ารายคน</h3>
+        <div class="people" id="people"></div>
+        <p class="note">กดการ์ดเพื่อดูเฉพาะงานของคนนั้น</p>
+
+        <h3 class="title"><i class="fas fa-layer-group"></i> ความคืบหน้ารายส่วน</h3>
+        <div class="box" id="parts"></div>
+
+        <h3 class="title"><i class="fas fa-calendar-alt"></i> ตารางเวลา</h3>
+        <div class="toolbar">
+            <div class="group" role="group" aria-label="เลือกมุมมอง">
+                <button data-view="gantt" class="on"><i class="fas fa-chart-bar"></i> Gantt Chart</button>
+                <button data-view="timeline"><i class="fas fa-stream"></i> Timeline</button>
+            </div>
+            </div>
+        <div class="filter-bar">
+            <div class="filter"><span class="filter-label"><i class="fas fa-user"></i> คนรับผิดชอบ</span>
+                <div class="group who-filter" id="persons" role="group" aria-label="กรองตามคน"></div></div>
+            <div class="filter"><span class="filter-label"><i class="fas fa-flag"></i> สถานะ</span>
+                <div class="group status-filter" id="filters" role="group" aria-label="กรองตามสถานะ"></div></div>
+        </div>
+        <div id="gantt" class="panel"></div>
+        <div id="timeline" class="panel" hidden></div>
+
+        <h3 class="title"><i class="fas fa-tasks"></i> รายการงานทั้งหมด <small id="shown"></small></h3>
+        <div class="filter-bar">
+            <div class="filter"><span class="filter-label"><i class="fas fa-user"></i> คนรับผิดชอบ</span>
+                <div class="group who-filter" id="persons2" role="group" aria-label="กรองตารางตามคน"></div></div>
+            <div class="filter"><span class="filter-label"><i class="fas fa-flag"></i> สถานะ</span>
+                <div class="group status-filter" id="filters2" role="group" aria-label="กรองตารางตามสถานะ"></div></div>
+        </div>
+        <div id="checklist"></div>
+
+        <p class="detail" id="detail">กดที่แท่งหรือชื่องานเพื่อดูรายละเอียด</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CardiovasHora. All Rights Reserved.</p>
+    </footer>
+
+    <script src="timeline.js"></script>
+</body>
+</html>
